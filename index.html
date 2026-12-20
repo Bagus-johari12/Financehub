@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinanceHub | Divisi Finance</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">F</div><div><b>FinanceHub</b><small>Finance Division</small></div></div>
+  <div class="nav-label">MENU UTAMA</div>
+  <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+  <button class="nav" data-page="transactions">⇄ <span>Transaksi</span></button>
+  <button class="nav" data-page="reimbursements">▤ <span>Reimbursement</span></button>
+  <button class="nav" data-page="invoices">▣ <span>Invoice</span></button>
+  <button class="nav" data-page="reports">▥ <span>Laporan</span></button>
+  <div class="sidebar-bottom"><div class="avatar">FA</div><div><b>Finance Admin</b><small>Administrator</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="eyebrow">WORKSPACE / FINANCE</span><h1 id="page-title">Dashboard</h1></div><div class="top-actions"><span id="today"></span><button class="primary" id="quick-add">＋ Tambah Transaksi</button></div></header>
+<section id="dashboard" class="page show">
+  <div class="welcome"><div><h2>Selamat datang di FinanceHub</h2><p>Pantau arus kas dan administrasi keuangan dalam satu tempat.</p></div><div class="welcome-icon">▥</div></div>
+  <div class="stats">
+    <article class="stat"><span>Total Pemasukan</span><strong id="total-in">Rp0</strong><small class="positive">↑ Akumulasi pemasukan</small></article>
+    <article class="stat"><span>Total Pengeluaran</span><strong id="total-out">Rp0</strong><small class="negative">↓ Akumulasi pengeluaran</small></article>
+    <article class="stat"><span>Saldo Bersih</span><strong id="balance">Rp0</strong><small>Selisih pemasukan & pengeluaran</small></article>
+    <article class="stat"><span>Menunggu Persetujuan</span><strong id="pending-count">0</strong><small>Reimbursement belum diproses</small></article>
+  </div>
+  <div class="section-head"><div><h2>Transaksi Terbaru</h2><p>Aktivitas keuangan yang terakhir dicatat</p></div><button class="text-btn" data-goto="transactions">Lihat semua →</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>Tanggal</th><th>Deskripsi</th><th>Kategori</th><th>Tipe</th><th>Nominal</th></tr></thead><tbody id="recent-rows"></tbody></table><div id="recent-empty" class="empty">Belum ada transaksi. Tambahkan transaksi pertama Anda.</div></div>
+  <div class="note">Catatan: Data demo disimpan di browser perangkat ini (LocalStorage). Untuk penggunaan kantor multi-user, hubungkan aplikasi ke backend dan database dengan autentikasi.</div>
+</section>
+<section id="transactions" class="page">
+ <div class="section-head"><div><h2>Daftar Transaksi</h2><p>Catat pemasukan dan pengeluaran divisi finance.</p></div><button class="primary" id="add-transaction">＋ Transaksi Baru</button></div>
+ <div class="toolbar"><input id="transaction-search" placeholder="Cari deskripsi atau kategori..."><select id="type-filter"><option value="">Semua tipe</option><option value="Pemasukan">Pemasukan</option><option value="Pengeluaran">Pengeluaran</option></select><button class="secondary" id="export-transactions">Ekspor CSV</button></div>
+ <div class="panel table-wrap"><table><thead><tr><th>Tanggal</th><th>Deskripsi</th><th>Kategori</th><th>Tipe</th><th>Nominal</th><th>Aksi</th></tr></thead><tbody id="transaction-rows"></tbody></table><div id="transaction-empty" class="empty">Belum ada data transaksi.</div></div>
+</section>
+<section id="reimbursements" class="page">
+ <div class="section-head"><div><h2>Reimbursement</h2><p>Kelola pengajuan penggantian biaya karyawan.</p></div><button class="primary" id="add-reimbursement">＋ Pengajuan Baru</button></div>
+ <div class="toolbar"><input id="reimburse-search" placeholder="Cari nama atau keperluan..."><select id="status-filter"><option value="">Semua status</option><option>Menunggu</option><option>Disetujui</option><option>Ditolak</option><option>Sudah dibayar</option></select></div>
+ <div class="panel table-wrap"><table><thead><tr><th>Tanggal</th><th>Nama</th><th>Keperluan</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="reimburse-rows"></tbody></table><div id="reimburse-empty" class="empty">Belum ada pengajuan reimbursement.</div></div>
+</section>
+<section id="invoices" class="page">
+ <div class="section-head"><div><h2>Invoice & Tagihan</h2><p>Catat tagihan vendor dan pantau status pembayarannya.</p></div><button class="primary" id="add-invoice">＋ Tambah Invoice</button></div>
+ <div class="toolbar"><input id="invoice-search" placeholder="Cari vendor atau nomor invoice..."><select id="invoice-filter"><option value="">Semua status</option><option>Belum dibayar</option><option>Sudah dibayar</option></select></div>
+ <div class="panel table-wrap"><table><thead><tr><th>Jatuh Tempo</th><th>No. Invoice</th><th>Vendor</th><th>Nominal</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="invoice-rows"></tbody></table><div id="invoice-empty" class="empty">Belum ada invoice.</div></div>
+</section>
+<section id="reports" class="page">
+ <div class="section-head"><div><h2>Laporan Keuangan</h2><p>Ringkasan transaksi berdasarkan data yang tersimpan.</p></div><button class="secondary" id="print-report">Cetak Laporan</button></div>
+ <div class="stats report-stats"><article class="stat"><span>Jumlah Transaksi</span><strong id="report-count">0</strong></article><article class="stat"><span>Reimbursement</span><strong id="report-reimburse">Rp0</strong></article><article class="stat"><span>Total Invoice</span><strong id="report-invoice">Rp0</strong></article></div>
+ <div class="panel report-panel"><h3>Ringkasan Arus Kas</h3><div class="bar-row"><span>Pemasukan</span><div class="bar"><i id="income-bar"></i></div><b id="income-label">Rp0</b></div><div class="bar-row"><span>Pengeluaran</span><div class="bar"><i id="expense-bar"></i></div><b id="expense-label">Rp0</b></div></div>
+ <div class="note">Laporan ini merupakan rekap berdasarkan transaksi yang dicatat pada aplikasi, bukan laporan akuntansi atau pajak resmi.</div>
+</section>
+</main>
+</div>
+<div class="modal-backdrop" id="modal"><form class="modal" id="entry-form"><div class="modal-head"><div><span class="eyebrow">FINANCEHUB</span><h2 id="modal-title">Tambah Data</h2></div><button type="button" class="close" id="close-modal">×</button></div><div id="form-fields"></div><div class="modal-actions"><button type="button" class="secondary" id="cancel-modal">Batal</button><button class="primary" type="submit">Simpan Data</button></div></form></div>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
